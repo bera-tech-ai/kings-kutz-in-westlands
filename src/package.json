@@ -1,0 +1,18 @@
+{
+  "name": "kings-kutz-barbershop-website",
+  "version": "1.0.0",
+  "description": "Website for Kings Kutz barbershop in Westlands, Nairobi",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "build": "uglifyjs index.js --compress --mangle --output dist/index.js"
+  },
+  "author": "Kings Kutz",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "uglifyjs": "^0.8.28"
+  },
+  "dependencies": {
+    "ejs": "^3.1.7"
+  }
+}

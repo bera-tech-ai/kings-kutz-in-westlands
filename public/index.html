@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kings Kutz – Westlands, Nairobi</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>👑</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background-color: #0a0a0a;
+      color: #e0d5c0;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      color: #d4a745;
+      font-weight: 700;
+    }
+
+    a {
+      color: #d4a745;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: #f5c842;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      padding: 30px 0 10px;
+      text-align: center;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: #d4a745;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .gold-hr {
+      border: 0;
+      height: 2px;
+      background: linear-gradient(to right, transparent, #d4a745, transparent);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    nav {
+      padding: 15px 0;
+      background-color: #0a0a0a;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    nav ul li a {
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.85rem;
+      padding: 5px 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.3s;
+    }
+
+    nav ul li a:hover {
+      border-bottom-color: #d4a745;
+      color: #f5c842;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.8)), url('https://images.unsplash.com/photo-1599351431202-1e0f1f5a6c4a?w=1200&q=80') center/cover no-repeat;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .hero-content h1 {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      color: #f5c842;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    .hero-content p {
+      font-size: 1.5rem;
+      color: #d4a745;
+      font-weight: 300;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+
+    @media (max-width: 600px) {
+      .hero-content h1 { font-size: 2.5rem; }
+      .hero-content p { font-size: 1.1rem; }
+    }
+
+    /* Sections */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 50px;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: #d4a745;
+      margin: 15px auto 0;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+    }
+
+    .service-card {
+      background: #111;
+      border: 2px solid #d4a745;
+      border-radius: 12px;
+      padding: 30px 20px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(212, 167, 69, 0.15);
+    }
+
+    .service-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .service-card h3 {
+      font-size: 1.3rem;
+      color: #f5c842;
+      margin-bottom: 8px;
+    }
+
+    .service-card .price {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #d4a745;
+      margin: 10px 0 0;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border: 2px solid #d4a745;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-caption {
+      padding: 12px;
+      text-align: center;
+      font-weight: 700;
+      color: #f5c842;
+      background: #0a0a0a;
+      border-top: 1px solid #d4a745;
+      letter-spacing: 1px;
+    }
+
+    /* Hours */
+    .hours-container {
+      max-width: 600px;
+      margin: 0 auto;
+      border: 2px solid #d4a745;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .hours-table td {
+      padding: 18px 25px;
+      font-size: 1.1rem;
+      border-bottom: 1px solid #222;
+    }
+
+    .hours-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .hours-table .day {
+      font-weight: 700;
+      color: #f5c842;
+    }
+
+    .hours-table .time {
+      text-align: right;
+      color: #e0d5c0;
+    }
+
+    .hours-table tr:hover {
+      background: #111;
+    }
+
+    /* Booking */
+    #booking {
+      background: #0f0f0f;
+    }
+
+    .booking-form {
+      max-width: 580px;
+      margin: 0 auto;
+      background: #0a0a0a;
+      padding: 40px;
+      border: 2px solid #d4a745;
+      border-radius: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 700;
+      color: #d4a745;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 14px 16px;
+      background: #1a1a1a1a;
+      border: 1px solid #333;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 1rem;
+      font-family: 'Lato', sans-serif;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #d4a745;
+    }
+
+    .form-group select {
+      background: #1a1a1a;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .form-group select option {
+      background: #1a1a1a;
+      color: #fff;
+    }
+
+    .form-group input[type="date"],
+    .form-group input[type="time"] {
+      color-scheme: dark;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      background: #d4a745;
+      color: #0a0a0a;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      font-family: 'Lato', sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 8px;
+    }
+
+    .btn-submit:hover {
+      background: #f5c842;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(212, 167, 69, 0.3);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #d4a745;
+      color: #0a0a0a;
+      padding: 18px 30px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-family: 'Lato', sans-serif;
+      box-shadow: 0 10px 40px rgba(212, 167, 69, 0.4);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.5s ease;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      background: #050505;
+      border-top: 2px solid #d4a745;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    footer p {
+      color: #888;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      margin: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      h1 { font-size: 2.2rem; }
+      .nav-links { flex-direction: column; gap: 10px; padding: 10px 0; }
+      .hero h2 { font-size: 1.5rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .booking-form { padding: 25px 20px; }
+      .toast { left: 20px; right: 20px; bottom: 20px; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="nav-bar">
+        <div class="logo">KINGS KUTZ</div>
+        <nav class="nav-links">
+          <a href="#services">Services</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#hours">Hours</a>
+          <a href="#booking">Book Now</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" style="background-image: url('https://images.unsplash.com/photo-1599351431202-1e0f1f5a6c4a?w=1200&q=80');">
+    <div class="overlay"></div>
+    <div class="hero-content container">
+      <h2>Premium Grooming in the Heart of Westlands</h2>
+      <p>Where every cut is a masterpiece</p>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Our Services</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">✂️</div>
+          <h3>Haircut</h3>
+          <p class="price">KSh 500</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🪒</div>
+          <h3>Haircut + Beard</h3>
+          <p class="price">KSh 800</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">👦</div>
+          <h3>Kids Cut</h3>
+          <p class="price">KSh 350</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🔥</div>
+          <h3>Hot Towel Shave</h3>
+          <p class="price">KSh 400</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🎨</div>
+          <h3>Hair Dye</h3>
+          <p class="price">KSh 1,200</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <div class="container">
+      <h2 class="section-title">Gallery</h2>
+      <div class="gallery-grid">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1596728325488-58c87619e1af?w=600&q=80" alt="Our Work - Barber tools" loading="lazy">
+          <figcaption>Our Work</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1599351431202-1e0f1f5a6c4a?w=600&q=80" alt="Classic Cut" loading="lazy">
+          <figcaption>Classic Cut</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1621607512214-68297480165e?w=600&q=80" alt="Beard Trim" loading="lazy">
+          <figcaption>Beard Trim</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1593702288057-4a9b5c0c5c5e?w=600&q=80" alt="Hot Towel Shave" loading="lazy">
+          <figcaption>Hot Towel</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1596728325488-58c87619e1af?w=600&q=80" alt="Kids Cut" loading="lazy">
+          <figcaption>Kids Cut</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1599351431202-1e0f1f5a6c4a?w=600&q=80" alt="Style Finish" loading="lazy">
+          <figcaption>Style Finish</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Opening Hours -->
+  <section id="hours">
+    <div class="container">
+      <h2 class="section-title">Opening Hours</h2>
+      <div class="hours-table">
+        <table>
+          <tr><td>Monday – Saturday</td><td>8am – 9pm</td></tr>
+          <tr><td>Sunday</td><td>10am – 6pm</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="booking">
+    <div class="container">
+      <h2 class="section-title">Book Your Appointment</h2>
+      <form class="booking-form" id="bookingForm">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="e.g. John Kamau" required></div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="e.g. 0712345678" required>
+        </div>
+        <div class="form-group">
+          <label for="service">Service</label>
+          <select id="service" name="service" required>
+            <option value="">Select a service</option>
+            <option value="Haircut - KSh 500">Haircut - KSh 500</option>
+            <option value="Haircut + Beard - KSh 800">Haircut + Beard - KSh 800</option>
+            <option value="Kids Cut - KSh 350">Kids Cut - KSh 350</option>
+            <option value="Hot Towel Shave - KSh 400">Hot Towel Shave - KSh 400</option>
+            <option value="Hair Dye - KSh 1,200">Hair Dye - KSh 1,200</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="date">Date</label>
+          <input type="date" id="date" name="date" required>
+        </div>
+        <div class="form-group">
+          <label for="time">Time</label>
+          <input type="time" id="time" name="time" required>
+        </div>
+        <button type="submit" class="btn-submit">Book Now – Send to WhatsApp</button>
+      </form>
+      <div id="toast" class="toast"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Kings Kutz. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Set min date to today
+    document.getElementById('date').min = new Date().toISOString().split('T')[0];
+
+    // Update time constraints based on selected day
+    document.getElementById('date').addEventListener('change', function() {
+      const timeInput = document.getElementById('time');
+      const selectedDate = new Date(this.value + 'T00:00:00');
+      const day = selectedDate.getDay();
+      
+      if (day === 0) { // Sunday
+        timeInput.min = '10:00';
+        timeInput.max = '18:00';
+      } else { // Monday to Saturday
+        timeInput.min = '08:00';
+        timeInput.max = '21:00';
+      }
+    });
+
+    // Form submission
+    document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const submitBtn = this.querySelector('.btn-submit');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      
+      const formData = {
+        name: document.getElementById('name').value,
+        phone: document.getElementById('phone').value,
+        service: document.getElementById('service').value,
+        date: document.getElementById('date').value,
+        time: document.getElementById('time').value
+      };
+
+      try {
+        const response = await fetch('/api/book', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData)
+        });
+
+        if (response.ok) {
+          const phone = '254722334455';
+          const message = `New Booking - Kings Kutz%0A%0AName: ${formData.name}%0APhone: ${formData.phone}%0AService: ${formData.service}%0ADate: ${formData.date}%0ATime: ${formData.time}`;
+          window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+          
+          const toast = document.getElementById('toast');
+          toast.textContent = '✓ Booking sent to WhatsApp successfully!';
+          toast.className = 'toast show';
+          setTimeout(() => toast.className = 'toast', 4000);
+          
+          this.reset();
+          document.getElementById('date').min = new Date().toISOString().split('T')[0];
+        } else {
+          alert('Failed to send booking. Please try again.');
+        }
+      } catch (error) {
+        alert('Network error. Please check your connection and try again.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Book Now – Send to WhatsApp';
+      }
+    });
+  </script>
+</body>
+</html>

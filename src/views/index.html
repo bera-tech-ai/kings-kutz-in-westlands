@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kings Kutz - Barbershop in Westlands, Nairobi</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="bundle.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Kings Kutz - Your Westlands Barbershop</h1>
+        <nav>
+            <ul>
+                <li><a href="#services">Services & Prices</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#opening">Opening Hours</a></li>
+                <li><a href="#booking">Book Now</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="services">
+            <h2>Our Services & Prices</h2>
+            <ul>
+                <li><strong>Haircut:</strong> KSh 500</li>
+                <li><strong>Haircut + Beard:</strong> KSh 800</li>
+                <li><strong>Kids Cut:</strong> KSh 350</li>
+                <li><strong>Hot Towel Shave:</strong> KSh 400</li>
+                <li><strong>Hair Dye:</strong> KSh 1,200</li>
+            </ul>
+        </section>
+        <section id="gallery">
+            <h2>Our Gallery</h2>
+            <div class="gallery">
+                <img src="img/gallery1.jpg" alt="Our first gallery image" class="gallery-image">
+                <img src="img/gallery2.jpg" alt="Our second gallery image" class="gallery-image">
+                <img src="img/gallery3.jpg" alt="Our latest gallery image" class="gallery-image">
+            </div>
+        </section>
+        <section id="opening">
+            <h2>Our Opening Hours</h2>
+            <p>Mon–Sat: 8am–9pm, Sun: 10am–6pm</p>
+        </section>
+        <section id="booking">
+            <h2>Book Your Appointment</h2>
+            <form id="booking-form">
+                <label for="service">Choose Your Service:</label>
+                <select id="service" name="service">
+                    <option value="haircut">Haircut</option>
+                    <option value="haircut+beard">Haircut + Beard</option>
+                    <option value="kids-cut">Kids Cut</option>
+                    <option value="hot-towel-shave">Hot Towel Shave</option>
+                    <option value="hair-dye">Hair Dye</option>
+                </select><br><br>
+                <label for="date">Select a Date:</label>
+                <input type="date" id="date" name="date"><br><br>
+                <label for="time">Choose a Time:</label>
+                <input type="time" id="time" name="time"><br><br>
+                <!-- whatsApp bookings placeholder -->
+                <p>*Kindly WhatsApp your bookings to +254722334455</p>
+                <button type="submit">Book Now</button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 Kings Kutz - All rights reserved.</p>
+        <p>Black and Gold, Serving Westlands Nairobi</p>
+    </footer>
+</body>
+</html>

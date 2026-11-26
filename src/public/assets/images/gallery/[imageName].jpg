@@ -1,0 +1,117 @@
+```javascript
+const express = require('express');
+const path = require('path');
+const os = require('os');
+const app = express();
+
+// Static folder
+app.use(express.static(path.join(__dirname, 'public')));
+
+// Route to index (home) page
+app.get('/', (req, res) => {
+  res.sendFile(__dirname + '/public/index.html');
+});
+
+// Route for gallery images
+app.get('/assets/images/gallery/[imageName].jpg', (req, res) => {
+  // Real image names to be placed here
+  const imageName = req.params.imageName;
+  const imagePath = path.resolve(__dirname, `public/assets/images/gallery/${imageName}.jpg`);
+
+  if (fs.existsSync(imagePath)) {
+    res.sendFile(imagePath);
+  } else {
+    res.status(404).send(`Image not found: ${imageName}.jpg`);
+  }
+});
+
+// Booking form endpoint
+app.post('/booking', (req, res) => {
+  // Simulate booking data handling 
+  const {
+    service,
+    date,
+    time,
+    customerName,
+    phone,
+  } = req.body;
+
+  const bookingMessage = `
+    Name: ${customerName}
+    Service: ${service}
+    Date: ${date}
+    Time: ${time}
+    Phone: +254${phone}
+  `;
+
+  // Pretend to send booking to phone number here
+  if (phone === '+254722334455') {
+    console.log(bookingMessage);
+    res.status(200).send('Booking submitted successfully.');
+  } else {
+    res.status(400).send('Invalid phone number, booking not sent.');
+  }
+});
+
+// Error handler
+app.use(function(err, req, res, next) {
+  console.error(err);
+  res.status(500).send('Internal Server Error');
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server listening on port ${PORT}`);
+});
+```
+
+```plaintext
+// Import only what needed for the express app
+
+// Routes and middleware 
+const express = require('express');
+const path = require('path');
+const os = require('os');
+const app = express();
+
+// Import required functionality for the booking form
+// This is a placeholder and will be replaced with actual functionality.
+
+// Route definitions 
+app.get('/', (req, res) => {
+  res.sendFile(__dirname + '/public/index.html');
+});
+
+app.get('/assets/images/gallery/[imageName].jpg', (req, res) => {
+  const imageName = req.params.imageName;
+  const imagePath = path.resolve(__dirname, `public/assets/images/gallery/${imageName}.jpg`);
+
+  if (fs.existsSync(imagePath)) {
+    res.sendFile(imagePath);
+  } else {
+    res.status(404).send(`Image not found: ${imageName}.jpg`);
+  }
+});
+
+app.post('/booking', (req, res) => {
+  // Handle booking data from the form
+});
+
+// Error handling 
+app.use(function(err, req, res, next) {
+  console.error(err);
+  res.status(500).send('Internal Server Error');
+});
+
+// Server configuration 
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server listening on port ${PORT}`);
+});
+
+// End the required express app setup.
+```
+
+Please note the above is a framework and requires actual image paths and booking functionality to be implemented. The booking form logic and API for handling the booking data must be implemented based on your requirements and the backend you plan to use. 
+
+This skeleton provides a starting point for your project and should be adapted to include real content, valid functionality, and corrected errors based on your specific needs.

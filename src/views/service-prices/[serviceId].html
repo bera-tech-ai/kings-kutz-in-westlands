@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kings Kutz - Service Prices</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/skeleton/2.0.4/skeleton.min.css">
+    <style>
+        h2, h3, h4 {
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        input, textarea {
+            padding: 0.5rem;
+            margin-top: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 0.5rem 1rem;
+            background-color: #ffcc00;
+            color: #333;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #ffb300;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Kings Kutz - Your Barbershop in Westlands</h2>
+
+        <section class="pricing-table">
+            <h3>Our Services & Prices</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Haircut</td>
+                        <td>KSh 500</td>
+                    </tr>
+                    <tr>
+                        <td>Haircut + Beard</td>
+                        <td>KSh 800</td>
+                    </tr>
+                    <tr>
+                        <td>Kids Cut (under 14 years)</td>
+                        <td>KSh 350</td>
+                    </tr>
+                    <tr>
+                        <td>Hot Towel Shave</td>
+                        <td>KSh 400</td>
+                    </tr>
+                    <tr>
+                        <td>Hair Dye</td>
+                        <td>KSh 1,200</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="gallery">
+            <h3>Behind the Throne</h3>
+            <div class="flex-grid">
+                <a href="#"><img src="https://via.placeholder.com/300x200?text=Barber+1" alt="Barber 1"></a>
+                <a href="#"><img src="https://via.placeholder.com/300x200?text=Barber+2" alt="Barber 2"></a>
+                <a href="#"><img src="https://via.placeholder.com/300x200?text=Barber+3" alt="Barber 3"></a>
+            </div>
+            <p>Photos courtesy of kingskutzextraordinary.com</p>
+        </section>
+
+        <section class="opening-hours">
+            <h3>Opening Hours</h3>
+            <p>Monday to Saturday: 8am – 9pm <br>
+            Sunday: 10am – 6pm</p>
+        </section>
+
+        <section class="booking-form">
+            <h3>Book Your Service Now</h3>
+            <form action="https://m.whatsapp.com/send?phone=+254722334455" method="post">
+                <div class="form-group">
+                    <label for="service">Choose Your Service</label>
+                    <select id="service" name="service">
+                        <option value="haircut">Haircut</option>
+                        <option value="haircut+beard">Haircut + Beard</option>
+                        <option value="kids-cut">Kids Cut (under 14 years)</option>
+                        <option value="hot-towel-shave">Hot Towel Shave</option>
+                        <option value="hair-dye">Hair Dye</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Choose a Date</label>
+                    <input type="date" id="date" name="date">
+                </div>
+
+                <div class="form-group">
+                    <label for="time">Choose a Time</label>
+                    <input type="time" id="time" name="time">
+                </div>
+
+                <button type="submit">Book Now</button>
+            </form>
+        </section>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Skeleton/2.0.4/skeleton.min.js"></script>
+    <script>
+        // JS to validate date and time inputs, but not shown here for brevity
+
+        // Disable WhatsApp button mock, actual functionality requires form submission to WhatsApp
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            // Prevent default form submission, ideally forward data to WhatsApp
+            e.preventDefault();
+            console.log('Form submitted:', this.action);
+        });
+    </script>
+</body>
+</html>
